@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MahaHELP</title>
+    <!-- 1. โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. โหลด Google Font (ฟอนต์ 'Mitr') -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- 3. CSS เพิ่มเติม (เหมือนเดิม) -->
+    <style>
+        body {
+            font-family: 'Mitr', sans-serif;
+            --main-blue: #007bff;
+            --light-bg: #f8f9fa;
+        }
+        .btn-primary {
+            background-color: var(--main-blue);
+            color: white;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .nav-link {
+            color: #495057;
+            font-weight: 400;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--main-blue);
+            background-color: #e9ecef;
+        }
+        
+        /* สไตล์สำหรับ Checkbox */
+        .status-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .status-checkbox:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- 1. แถบเมนู (Navbar) - เหมือนเดิม -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold" style="color: var(--main-blue);">MVSK AID</span>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-2">
+                    <a href="#" id="navHome" onclick="showPage('homePage', this)" class="nav-link active">หน้าหลัก</a>
+                    <a href="#" id="navForm" onclick="showPage('formPage', this)" class="nav-link">แบบฟอร์มแจ้งข้อมูล</a>
+                    <a href="#" id="navAdmin" onclick="showPage('adminPage', this)" class="nav-link">ระบบแอดมิน</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 2. ส่วนเนื้อหาหลัก -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- (ส่วน HTML อื่นๆ เหมือนเดิม) -->
+        
+        <!-- 2.1 หน้าหลัก (Home) -->
+        <div id="homePage" class="page-content">
+            <div class="bg-white p-8 sm:p-12 rounded-lg shadow-lg text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4" style="color: var(--main-blue);">ยินดีต้อนรับ 🌊</h1>
+                <p class="text-lg sm:text-xl text-gray-600 mb-8">
+                    ระบบรับแจ้งและช่วยเหลือสำหรับนักเรียนที่ได้รับผลกระทบจากอุทกภัย <br>
+                     ทางเราจะขอเป็นกำลังใจให้ทุกท่านผ่านเรื่องเลวร้ายนี้ไปด้วยกัน 💙
+                </p>
+                <button onclick="showPage('formPage', document.getElementById('navForm'))" class="btn-primary text-lg">
+                    แจ้งปัญหา / ขอความช่วยเหลือ
+                </button>
+            </div>
+        </div>
+
+        <!-- 2.2 หน้ากรอกข้อมูล (Form) -->
+        <div id="formPage" class="page-content hidden">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6 text-center" style="color: var(--main-blue);">
+                    แบบฟอร์มแจ้งข้อมูล
+                </h2>
+                <form id="impactForm">
+                    <div class="mb-4">
+                        <label for="fullName" class="block text-gray-700 mb-2 font-medium">1. ชื่อ - นามสกุล</label>
+                        <input type="text" id="fullName" name="fullName" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                        <div class="w-full sm:w-1/2">
+                            <label for="classRoom" class="block text-gray-700 mb-2 font-medium">2. ชั้น/ห้อง</label>
+                            <input type="text" id="classRoom" name="classRoom" class="w-full px-4 py-2 border rounded-lg" placeholder="เช่น ม. 6/1" required>
+                        </div>
+                        <div class="w-full sm:w-1/2">
+                            <label for="studentId" class="block text-gray-700 mb-2 font-medium">เลขที่</label>
+                            <input type="number" id="studentId" name="studentId" class="w-full px-4 py-2 border rounded-lg" placeholder="เช่น 35" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="impact" class="block text-gray-700 mb-2 font-medium">3. ผลกระทบที่ได้รับ</label>
+                        <textarea id="impact" name="impact" rows="4" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label for="helpNeeded" class="block text-gray-700 mb-2 font-medium">4. ต้องการความช่วยเหลืออย่างไร</label>
+                        <textarea id="helpNeeded" name="helpNeeded" rows="4" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label for="location" class="block text-gray-700 mb-2 font-medium">5. ตำแหน่ง / ที่อยู่</label>
+                        <div class="flex gap-2">
+                           <input type="text" id="location" name="location" class="w-full px-4 py-2 border rounded-lg" placeholder="อธิบายที่อยู่ หรือกดปุ่ม 📍">
+                           <button type="button" id="getLocationBtn" class="flex-shrink-0 bg-gray-200 px-4 rounded-lg hover:bg-gray-300">📍</button>
+                        </div>
+                        <p id="locationStatus" class="text-sm text-gray-500 mt-1"></p>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button type="submit" id="submitButton" class="btn-primary w-full sm:w-auto">
+                            ส่งข้อมูล
+                        </button>
+                    </div>
+                </form>
+                <div id="formStatus" class="mt-6 text-center text-lg"></div>
+            </div>
+        </div>
+
+        <!-- 2.3 ระบบแอดมิน (Admin Login) -->
+        <div id="adminPage" class="page-content hidden">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-md mx-auto">
+                <h2 class="text-3xl font-bold mb-6 text-center" style="color: var(--main-blue);">
+                    ระบบแอดมิน
+                </h2>
+                <form id="adminLogin">
+                    <div class="mb-4">
+                        <label for="username" class="block text-gray-700 mb-2 font-medium">Username</label>
+                        <input type="text" id="username" class="w-full px-4 py-2 border rounded-lg" placeholder="กรอกชื่อผู้ใช้">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-700 mb-2 font-medium">Password</label>
+                        <div class="relative">
+                            <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg pr-10" placeholder="กรอกรหัสผ่าน">
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700">
+                                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <svg id="eyeOffIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274 4.057 5.064-7 9.542-7 .847 0 1.67.11 2.454.316m5.882 5.882a10.053 10.053 0 01.316 2.454c0 4.478-2.943 8.268-7 9.542a10.053 10.053 0 01-2.454-.316m5.882-5.882l-.316-2.454m0 0a3 3 0 10-4.243-4.243m4.243 4.243l6.364 6.364-6.364-6.364zM3 3l18 18" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        Login
+                    </button>
+                </form>
+                <p id="adminStatus" class="mt-4 text-center text-red-600 font-medium"></p>
+            </div>
+        </div>
+        
+        <!-- 2.4 หน้าแดชบอร์ดแอดมิน (Admin Dashboard) -->
+        <div id="adminDashboardPage" class="page-content hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold" style="color: var(--main-blue);">
+                    แดชบอร์ดแอดมิน
+                </h2>
+                <button id="logoutButton" class="btn-secondary">Logout</button>
+            </div>
+            
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg w-full">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">ข้อมูลที่ได้รับแจ้ง</h3>
+                    <button id="refreshDataBtn" class="text-sm btn-secondary !px-4 !py-2">Refresh</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <!-- *** อัปเกรดตาราง: เพิ่มคอลัมน์ "สถานะ" *** -->
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ชื่อ-สกุล</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ชั้น/ห้อง/เลขที่</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ผลกระทบ</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ต้องการ</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ตำแหน่ง</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">วันที่/เวลา</th>
+                                <!-- *** คอลัมน์ใหม่ *** -->
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <!-- *** อัปเกรด: เพิ่ม colspan="7" *** -->
+                                <td colspan="7" class="p-4 text-center text-gray-500">กำลังโหลดข้อมูล...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 3. JavaScript (อัปเดตสำหรับ Google Sheets) -->
+    <script>
+    
+        // !!! วาง URL ของคุณที่ "Deploy ใหม่" ตรงนี้ !!!
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0F5siLaJze4kfo6FNrO7lOYEztblaaRnDq_4GMRwfNrIOK2BBWQnCM-3E5S9jT_hM/exec';
+    
+        // *** เพิ่มฟังก์ชันสำหรับจัดรูปแบบวันที่ ***
+        function formatThaiTimestamp(isoString) {
+            if (!isoString) return ''; 
+            try {
+                const date = new Date(isoString);
+                const options = {
+                    year: 'numeric', month: 'short', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: false
+                };
+                let formattedDate = date.toLocaleString('th-TH', options);
+                formattedDate = formattedDate.replace(',', '') + " น."; 
+                return formattedDate;
+            } catch (error) {
+                console.error('Error formatting date:', isoString, error);
+                return isoString; 
+            }
+        }
+    
+        // --- ส่วนที่ 1: การสลับหน้า (Page Navigation) ---
+        const allPages = document.querySelectorAll('.page-content');
+        const allNavLinks = document.querySelectorAll('.nav-link');
+        
+        function showPage(pageId, navElement) {
+            allPages.forEach(page => page.classList.add('hidden'));
+            allNavLinks.forEach(link => link.classList.remove('active'));
+            document.getElementById(pageId).classList.remove('hidden');
+            if (navElement) {
+                navElement.classList.add('active');
+            }
+        }
+
+        // --- ส่วนที่ 2: การดึงตำแหน่ง (Geolocation) ---
+        document.getElementById('getLocationBtn').addEventListener('click', () => {
+            const locationInput = document.getElementById('location');
+            const locationStatus = document.getElementById('locationStatus');
+            
+            if (navigator.geolocation) {
+                locationStatus.textContent = 'กำลังค้นหาตำแหน่ง...';
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const long = position.coords.longitude;
+                        locationInput.value = `https://www.google.com/maps?q=${lat},${long}`;
+                        locationStatus.textContent = 'พบตำแหน่งแล้ว!';
+                        locationStatus.style.color = 'green';
+                    },
+                    (error) => {
+                        locationStatus.textContent = 'ไม่สามารถเข้าถึงตำแหน่งได้';
+                        locationStatus.style.color = 'red';
+                    }
+                );
+            } else {
+                locationStatus.textContent = 'เบราว์เซอร์ของคุณไม่รองรับ Geolocation';
+            }
+        });
+
+        // --- ส่วนที่ 3: การส่งข้อมูลฟอร์ม (อัปเดตไปใช้ Google Script) ---
+        const form = document.getElementById('impactForm');
+        const formStatus = document.getElementById('formStatus');
+        const submitButton = document.getElementById('submitButton');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            formStatus.textContent = 'กำลังส่งข้อมูล...';
+            formStatus.className = 'mt-6 text-center text-lg text-blue-600';
+            submitButton.disabled = true;
+            submitButton.textContent = 'กำลังส่ง...';
+
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const resultText = await response.text();
+                const result = JSON.parse(resultText); 
+
+                if (result.status === 'success') {
+                    formStatus.textContent = 'ส่งข้อมูลสำเร็จ!';
+                    formStatus.className = 'mt-6 text-center text-lg text-green-600';
+                    form.reset();
+                    document.getElementById('locationStatus').textContent = '';
+                    
+                    setTimeout(() => {
+                        showPage('homePage', document.getElementById('navHome'));
+                        formStatus.textContent = ''; 
+                    }, 2000);
+                } else {
+                    throw new Error(result.message || 'Apps Script ส่งข้อผิดพลาดกลับมา');
+                }
+
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                if (error instanceof SyntaxError) {
+                    console.log("Caught SyntaxError, assuming success due to GAS redirect.");
+                    formStatus.textContent = 'ส่งข้อมูลสำเร็จ!';
+                    formStatus.className = 'mt-6 text-center text-lg text-green-600';
+                    form.reset();
+                    document.getElementById('locationStatus').textContent = '';
+                    
+                    setTimeout(() => {
+                        showPage('homePage', document.getElementById('navHome'));
+                        formStatus.textContent = ''; 
+                    }, 2000);
+                } else {
+                    formStatus.textContent = 'เกิดข้อผิดพลาด! ไม่สามารถส่งข้อมูลได้';
+                    formStatus.className = 'mt-6 text-center text-lg text-red-600';
+                }
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'ส่งข้อมูล';
+            }
+        });
+
+        // --- ส่วนที่ 4: การล็อกอินแอดมิน ---
+        document.getElementById('adminLogin').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const adminStatus = document.getElementById('adminStatus');
+            
+            if (username === 'admin' && password === 'password123') {
+                adminStatus.textContent = '';
+                showPage('adminDashboardPage', document.getElementById('navAdmin')); 
+                loadAdminData(); 
+            } else {
+                adminStatus.textContent = 'Username หรือ Password ไม่ถูกต้อง';
+            }
+        });
+
+        // --- ส่วนที่ 5: การ Logout ---
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            showPage('homePage', document.getElementById('navHome'));
+            document.getElementById('adminStatus').textContent = '';
+            document.getElementById('adminTableBody').innerHTML = '';
+            
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        // --- ปุ่ม Refresh ข้อมูล ---
+        document.getElementById('refreshDataBtn').addEventListener('click', loadAdminData);
+
+        // --- ส่วนที่ 6: ฟังก์ชันโหลดข้อมูลแอดมิน (อัปเดตสำหรับ Google Script) ---
+        async function loadAdminData() {
+            const tableBody = document.getElementById('adminTableBody');
+            tableBody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-500">กำลังโหลดข้อมูล...</td></tr>';
+            
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=read');
+                const data = await response.json();
+                
+                tableBody.innerHTML = ''; 
+                
+                if (data.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-500">ยังไม่มีข้อมูล</td></tr>';
+                    return;
+                }
+                
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    
+                    let locationHtml = item.location;
+                    if (item.location && typeof item.location === 'string' && item.location.startsWith('http')) {
+                        locationHtml = `<a href="${item.location}" target="_blank" class="text-blue-600 hover:underline">ดูแผนที่</a>`;
+                    } else if (!item.location) {
+                        locationHtml = ''; 
+                    }
+                    
+                    const formattedTime = formatThaiTimestamp(item.timestamp);
+                    
+                    // *** อัปเกรด: สร้าง Checkbox ***
+                    const isChecked = item.status === 'ช่วยเหลือแล้ว';
+                    
+                    // *** นี่คือบรรทัดที่ "แก้ไข" แล้ว (v7) ***
+                    // เราส่ง "item.rowNumber" (ที่มาจาก doGet v7)
+                    // แทน "item.timestamp" (ที่พัง)
+                    const checkboxHtml = `
+                        <div class="flex items-center">
+                            <input 
+                                type="checkbox" 
+                                class="status-checkbox" 
+                                ${isChecked ? 'checked' : ''}
+                                onclick="updateStatus(this, ${item.rowNumber})"
+                            >
+                            <span class="ml-2 text-sm ${isChecked ? 'text-green-600' : 'text-red-600'}">
+                                ${item.status || 'N/A'}
+                            </span>
+                        </div>
+                    `;
+                    
+                    row.innerHTML = `
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${item.fullName || ''}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700">${item.classRoom || ''} (เลขที่ ${item.studentId || ''})</td>
+                        <td class="px-4 py-4 whitespace-normal text-sm text-gray-700 max-w-xs">${item.impact || ''}</td>
+                        <td class="px-4 py-4 whitespace-normal text-sm text-gray-700 max-w-xs">${item.helpNeeded || ''}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm">${locationHtml}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">${formattedTime}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${checkboxHtml}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+            } catch (error) {
+                console.error('Error loading admin data:', error); 
+                tableBody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-red-500">เกิดข้อผิดพลาดในการโหลดข้อมูล (ดู Console)</td></tr>';
+            }
+        }
+        
+        // --- *** ส่วนที่ 8: ฟังก์ชันใหม่สำหรับอัปเดตสถานะ *** ---
+        // *** แก้ไขใหม่ (v7) ***
+        async function updateStatus(checkboxElement, rowNumber) { // <--- รับ "rowNumber"
+            // 1. ล็อกปุ่ม checkbox ชั่วคราว กันกดย้ำๆ
+            checkboxElement.disabled = true;
+            
+            // 2. หาค่าสถานะใหม่
+            const newStatus = checkboxElement.checked ? 'ช่วยเหลือแล้ว' : 'ยังไม่ช่วยเหลือ';
+            
+            // 3. เตรียมข้อมูลที่จะส่ง
+            const body = new URLSearchParams();
+            body.append('action', 'updateStatus');
+            body.append('rowNumber', rowNumber); // <--- ส่ง "rowNumber"
+            body.append('status', newStatus);    
+            
+            try {
+                // 4. ยิง POST request ไปที่สคริปต์
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: body
+                });
+                
+                const result = await response.json();
+                
+                if (result.status !== 'success') {
+                    throw new Error(result.message);
+                }
+                
+                // 5. อัปเดตข้อความข้างๆ Checkbox
+                const statusTextElement = checkboxElement.nextElementSibling; // คือ <span ...>
+                if (newStatus === 'ช่วยเหลือแล้ว') {
+                    statusTextElement.textContent = 'ช่วยเหลือแล้ว';
+                    statusTextElement.classList.remove('text-red-600');
+                    statusTextElement.classList.add('text-green-600');
+                } else {
+                    statusTextElement.textContent = 'ยังไม่ช่วยเหลือ';
+                    statusTextElement.classList.remove('text-green-600');
+                    statusTextElement.classList.add('text-red-600');
+                }
+                
+            } catch (error) {
+                console.error("Error updating status:", error);
+                // (v7) เราจะแสดง Error ที่แท้จริง (เผื่อมีปัญหา)
+                alert("เกิดข้อผิดพลาด! ไม่สามารถอัปเดตสถานะได้: " + error.message);
+                // ถ้าพัง ให้ติ๊กกลับไปที่เดิม
+                checkboxElement.checked = !checkboxElement.checked;
+            } finally {
+                // 6. คืนปุ่มให้กดได้
+                checkboxElement.disabled = false;
+            }
+        }
+        
+        // --- ส่วนที่ 7: การสลับการมองเห็นรหัสผ่าน (เหมือนเดิม) ---
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const eyeOffIcon = document.getElementById('eyeOffIcon');
+
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            if (type === 'text') {
+                eyeIcon.classList.add('hidden');
+                eyeOffIcon.classList.remove('hidden');
+            } else {
+                eyeIcon.classList.remove('hidden');
+                eyeOffIcon.classList.add('hidden');
+            }
+        });
+
+    </script>
+</body>
+</html>
+
